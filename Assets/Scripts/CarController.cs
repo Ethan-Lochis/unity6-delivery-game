@@ -31,6 +31,8 @@ public class CarController : MonoBehaviour
 
     [Header("Stabilité & Suspension visuelle")]
     [SerializeField] private Vector3 centerOfMassOffset = new Vector3(0f, -0.45f, 0f);
+    [SerializeField] private bool enableBodyTilt = true;
+    [SerializeField] private bool lockVerticalPosition = false;
     [SerializeField] private Transform carBody;
     [SerializeField] private Transform carSpoiler;
     [SerializeField] private float maxBodyPitch = 3.5f;
@@ -65,7 +67,19 @@ public class CarController : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
         _rb.centerOfMass += centerOfMassOffset;
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
+        _rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
         _rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        if (lockVerticalPosition)
+        {
+            _rb.constraints |= RigidbodyConstraints.FreezePositionY;
+        }
+
+        // Désactive les WheelColliders du prefab : on utilise une physique arcade sur le BoxCollider
+        // pour éviter les rebonds/envols sur les trottoirs et raccords de route.
+        foreach (WheelCollider wc in GetComponentsInChildren<WheelCollider>())
+        {
+            wc.enabled = false;
+        }
 
         AutoFindParts();
 
@@ -95,7 +109,10 @@ public class CarController : MonoBehaviour
     {
         ReadInput();
         AnimateWheels();
-        AnimateBodyTilt();
+        if (enableBodyTilt)
+        {
+            AnimateBodyTilt();
+        }
     }
 
     private void FixedUpdate()
@@ -169,7 +186,8 @@ public class CarController : MonoBehaviour
         }
 
         Vector3 lateralVelocity = Vector3.Project(velocity, transform.right);
-        _rb.linearVelocity = transform.forward * forwardSpeed + lateralVelocity + Vector3.up * velocity.y;
+        float clampedVerticalSpeed = Mathf.Min(velocity.y, 0f); // 0 max vers le haut : impossible de décoller
+        _rb.linearVelocity = transform.forward * forwardSpeed + lateralVelocity + Vector3.up * clampedVerticalSpeed;
     }
 
     private void HandleSteering()

@@ -59,4 +59,4 @@ Les scripts seront rangés dans `Assets/Scripts/` :
 - [x] Corriger les saccades de la voiture (`RigidbodyInterpolation.Interpolate`) et animer les 4 roues (braquage + rotation).
 - [ ] Ajuster la maniabilité de la voiture et les timers.
 - [ ] Ajouter des sons simples (moteur, livraison réussie) et effets visuels légers.
-- [ ] **Trafic routier (bonus)** : utiliser les véhicules de `SimplePoly City` avec un système simple de *waypoints* (boucles de route + détection d'obstacle devant la voiture).
+- [x] **Trafic routier (bonus)** : utiliser les véhicules de `SimplePoly City` avec un système simple de *waypoints* (boucles de route + détection d'obstacle devant la voiture).
