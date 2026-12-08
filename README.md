@@ -1,7 +1,9 @@
-# Jeu de Livraison — Unity 6
+# Jeu de Livraison — Unity 6 (`Jeu_Cours`)
 
-Un petit jeu arcade 3D développé sur **Unity 6 (`6000.6.8f1`)** avec **URP** et le **New Input System**.
-Le joueur incarne un livreur en voiture dans une ville : il doit récupérer des colis à des points de retrait et les livrer aux clients avant la fin du chronomètre.
+## 🎯 Présentation du projet
+L'objectif de ce projet était de réaliser un petit jeu de conduite arcade 3D sur **Unity 6 (`6000.6.8f1`, URP)** en partant d'assets graphiques gratuits et en développant toute la logique et le gameplay en C#.
+
+Le joueur incarne un **livreur en voiture** dans une ville : il doit récupérer des colis à différents points de retrait et les livrer à des clients dans le temps imparti, tout en gagnant du temps bonus à chaque livraison réussie.
 
 ---
 
@@ -11,29 +13,45 @@ Le joueur incarne un livreur en voiture dans une ville : il doit récupérer des
 | :--- | :--- |
 | Accélérer / Reculer | `Z` / `S`, `W` / `S`, ou Flèches Haut / Bas |
 | Tourner | `Q` / `D`, `A` / `D`, ou Flèches Gauche / Droite |
-| Freiner | `Espace` ou `Shift Gauche` (à basse vitesse ou en ligne droite) |
+| Freiner | `Espace` ou `Shift Gauche` (en ligne droite ou à basse vitesse) |
 | **Drifter** | `Espace` ou `Shift Gauche` (maintenu en virage à haute vitesse) |
 
 ---
 
-## ⚙️ Gameplay implémenté
+## ✅ Ce qui a été réussi
 
-- **Conduite arcade & Drift** : physique `Rigidbody` interpolée (fluide à 60+ FPS), braquage et rotation des 4 roues, suspension visuelle au freinage/accélération, et mode drift.
-- **Boucle de livraison aléatoire** : alternance entre points de retrait (cartons) et points de livraison (clients), sans répétition immédiate du même point.
-- **Guidage GPS 3D** : flèche au-dessus de la voiture pointant vers l'objectif actif (jaune pour le retrait, vert pour la livraison).
-- **Chronomètre, Score & HUD** : gain d'argent et bonus de temps (+15s) à chaque livraison, écran de fin de partie avec bouton **Rejouer**.
+- **Mise en scène & adaptation URP** : intégration et conversion des matériaux vers URP, ajout des collisions sur la route et les bâtiments, création visuelle des zones de retrait (piles de cartons) et des clients (capsules modulaires).
+- **Conduite arcade & Caméra** (`CarController.cs`, `CameraFollow.cs`) :
+  - Physique `Rigidbody` fluide avec interpolation, animation des 4 roues (rotation + braquage), effet de tangage à l'accélération/freinage et mode **drift**.
+  - Caméra troisième personne avec suivi lissé.
+- **Boucle de livraison aléatoire** (`DeliveryPoint.cs`, `DeliveryManager.cs`) :
+  - Alternance entre points de retrait (*Pickup*) et points de livraison (*Dropoff*) tirés au hasard sans répétition immédiate.
+- **Guidage GPS 3D** (`DeliveryCompass.cs`) :
+  - Flèche 3D au-dessus du véhicule qui pointe vers l'objectif actif et change de couleur (jaune pour récupérer le colis, vert pour livrer).
+- **Règles de jeu & Interface HUD** (`GameManager.cs`, `UIManager.cs`) :
+  - Chronomètre (90s au départ + 15s bonus par colis livré), compteur de gains/livraisons, affichage de l'objectif actuel et écran de fin de partie avec bouton **Rejouer**.
 
 ---
 
-## 📁 Structure des scripts (`Assets/Scripts/`)
+## ⚠️ Ce qui a posé problème / limites actuelles
 
-- `CarController.cs` : conduite arcade, drift, animation des roues et tangage de la carrosserie.
-- `CameraFollow.cs` : caméra troisième personne avec lissage.
-- `DeliveryPoint.cs` : zone Trigger de retrait ou de livraison avec indicateur visuel activable.
+- **Trafic routier** (`TrafficCar.cs`, `TrafficWaypoint.cs`) :
+  - Nous avons voulu ajouter un trafic autonome basé sur un réseau de waypoints (avec décalage sur la voie de droite, choix aléatoire aux carrefours et capteurs d'obstacles).
+  - Bien que le système fonctionne dans les grandes lignes, **le trafic reste buggé par endroits** : les véhicules ont tendance à **s'entasser ou se bloquer aux intersections** quand plusieurs voitures se croisent en même temps, et certains véhicules **buggent ou s'alignent mal au lancement** selon leur placement initial.
+- **Audio** : aucun effet sonore (moteur, validation de livraison) n'a encore été ajouté par manque de temps.
+
+---
+
+## 📁 Scripts créés (`Assets/Scripts/`)
+
+- `CarController.cs` : conduite arcade, drift, animation des roues et tangage.
+- `CameraFollow.cs` : caméra troisième personne lissée.
+- `DeliveryPoint.cs` : zone Trigger de retrait/livraison et gestion du visuel associé.
 - `DeliveryManager.cs` : gestion aléatoire des missions Pickup → Dropoff.
-- `DeliveryCompass.cs` : flèche GPS 3D au-dessus du véhicule.
+- `DeliveryCompass.cs` : flèche GPS 3D au-dessus de la voiture.
 - `GameManager.cs` : chronomètre, score, bonus de temps et fin de partie.
-- `UIManager.cs` : mise à jour du HUD (`TextMeshPro`) et écran de fin.
+- `UIManager.cs` : mise à jour du HUD (`TextMeshPro`) et écran Rejouer.
+- `TrafficWaypoint.cs` / `TrafficCar.cs` : réseau routier et circulation du trafic (expérimental).
 
 ---
 
@@ -43,10 +61,3 @@ Le joueur incarne un livreur en voiture dans une ville : il doit récupérer des
 - **Ville** : *SimplePoly City - Low Poly Assets*
 - **Clients** : *GameDev Essential Kit - Capsule* (`AssetHunts!`)
 - **Colis** : *Cardboard Box (Rigged)*
-
----
-
-## 📝 Suivi du projet
-
-- [Plan du projet](Docs/PLAN.md)
-- [Suivi d'avancement](Docs/AVANCEMENT.md)
