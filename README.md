@@ -36,7 +36,7 @@ Le joueur incarne un **livreur en voiture** dans une ville : il doit récupérer
 ## ⚠️ Ce qui a posé problème / limites actuelles
 
 - **Trafic routier** (`TrafficCar.cs`, `TrafficWaypoint.cs`) :
-  - Nous avons voulu ajouter un trafic autonome basé sur un réseau de waypoints (avec décalage sur la voie de droite, choix aléatoire aux carrefours et capteurs d'obstacles).
+  - J'ai voulu ajouter un trafic autonome basé sur un réseau de waypoints (avec décalage sur la voie de droite, choix aléatoire aux carrefours et capteurs d'obstacles).
   - Bien que le système fonctionne dans les grandes lignes, **le trafic reste buggé par endroits** : les véhicules ont tendance à **s'entasser ou se bloquer aux intersections** quand plusieurs voitures se croisent en même temps, et certains véhicules **buggent ou s'alignent mal au lancement** selon leur placement initial.
 - **Audio** : aucun effet sonore (moteur, validation de livraison) n'a encore été ajouté par manque de temps.
 
