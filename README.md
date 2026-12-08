@@ -57,7 +57,7 @@ Le joueur incarne un **livreur en voiture** dans une ville : il doit récupérer
 
 ## 🎨 Assets utilisés
 
-- **Voiture** : *ARCADE - FREE Racing Car*
-- **Ville** : *SimplePoly City - Low Poly Assets*
-- **Clients** : *GameDev Essential Kit - Capsule* (`AssetHunts!`)
-- **Colis** : *Cardboard Box (Rigged)*
+- **Voiture** : [ARCADE - FREE Racing Car](https://assetstore.unity.com/packages/3d/vehicles/land/arcade-free-racing-car-161085)
+- **Ville** : [SimplePoly City - Low Poly Assets](https://assetstore.unity.com/packages/3d/environments/simplepoly-city-low-poly-assets-58899)
+- **Clients** : [GameDev Essential Kit - Capsule (Free Edition)](https://assetstore.unity.com/packages/3d/characters/default-capsule-gamedev-essential-kit-free-edition-307339) (`AssetHunts!`)
+- **Colis** : [Cardboard Box (Rigged)](https://assetstore.unity.com/packages/3d/props/cardboard-box-rigged-301834)
